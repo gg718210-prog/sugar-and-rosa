@@ -1,0 +1,30 @@
+:root { color-scheme: light; background: #fcf6ef; color: #40272e; font-family: 'Manrope Variable', sans-serif; font-synthesis: none; }
+body { margin: 0; min-width: 285px; }
+.cake-preview { max-width: 1480px; margin-inline: auto; padding: 0 clamp(16px, 4.25vw, 68px) 25px; }
+.cake-preview-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 10px; min-height: 69px; border-bottom: 1px solid #e8d9d0; }
+.cake-preview-header span { display: inline-flex; align-items: center; gap: 8px; font: 660 1.7rem/.97 'Cormorant Garamond Variable', Georgia, serif; }
+.cake-preview-header p { color: #74565e; font-size: .79rem; font-weight: 630; margin: 0; }
+.cake-preview-layout { display: grid; grid-template-columns: minmax(245px, .7fr) minmax(0, 1.65fr); align-items: center; gap: 12px; }
+.cake-preview-copy { padding: 27px 0; }
+.cake-preview h1 { font: 590 clamp(4.5rem, 8.3vw, 9.5rem)/.77 'Cormorant Garamond Variable', Georgia, serif; letter-spacing: -.042em; margin: 0; }
+.cake-preview h1 em { color: #8c3d53; font-weight: 515; }
+.cake-preview-copy p { margin: 27px 0 21px; line-height: 1.58; max-width: 31ch; font-size: .99rem; color: #71525b; }
+.cake-preview-ingredients { display: grid; max-width: 240px; list-style: none; padding: 0; margin: 0; color: #5e4049; }
+.cake-preview-ingredients li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid #e9d8d1; font-size: .77rem; font-weight: 700; }
+.cake-preview-ingredients li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #ca884d; }
+.cake-preview-ingredients li:nth-child(2)::before { background: #ecceaa; }
+.cake-preview-ingredients li:nth-child(3)::before { background: #a52b49; }
+.cake-preview-ingredients li:nth-child(4)::before { background: #624044; }
+.cake-preview-art { min-width: 0; background: radial-gradient(ellipse at 53% 58%, #e9c4b8 0%, #f6e8df 48%, #fcf6ef 73%); }
+.cake-preview-art .sr-cake3d { --cake3d-height: clamp(445px, 47vw, 700px); }
+@media (max-width: 740px) {
+  .cake-preview-header { min-height: 57px; }
+  .cake-preview-layout { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .cake-preview-copy { padding: 24px 0 7px; }
+  .cake-preview h1 { font-size: clamp(3.55rem, 12vw, 6rem); line-height: .91; }
+  .cake-preview h1 br { display: none; }
+  .cake-preview h1 em::before { content: ' '; }
+  .cake-preview-copy p { margin: 7px 0 0; font-size: .9rem; max-width: 49ch; }
+  .cake-preview-ingredients { display: none; }
+  .cake-preview-art .sr-cake3d { --cake3d-height: clamp(360px, 107vw, 535px); }
+}

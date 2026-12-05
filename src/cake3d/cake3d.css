@@ -1,0 +1,42 @@
+.sr-cake3d {
+  --cake3d-ink: #3e282d;
+  --cake3d-accent: #892f47;
+  --cake3d-paper: #fff9f3;
+  --cake3d-rule: #e7d4cb;
+  --cake3d-muted: #70555d;
+  --cake3d-height: clamp(330px, 55vw, 680px);
+  min-width: 0;
+  width: 100%;
+  color: var(--cake3d-ink);
+  font: inherit;
+}
+.sr-cake3d *, .sr-cake3d *::before, .sr-cake3d *::after { box-sizing: border-box; }
+.sr-cake3d-viewport { position: relative; isolation: isolate; min-width: 0; height: var(--cake3d-height); }
+.sr-cake3d-stage { position: absolute; inset: 0; z-index: 1; border-radius: 12px; touch-action: pan-y; outline: 0; }
+.sr-cake3d-stage canvas { display: block; width: 100%; height: 100%; }
+.sr-cake3d[data-state='ready'] .sr-cake3d-stage { cursor: grab; }
+.sr-cake3d-stage[data-dragging='true'] { cursor: grabbing !important; }
+.sr-cake3d:not([data-state='ready']) .sr-cake3d-stage canvas { visibility: hidden; }
+.sr-cake3d-fallback { display: none; position: absolute; inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); margin: 0 auto; object-fit: cover; max-width: min(calc(100% - 24px), 540px); border-radius: 14px; }
+.sr-cake3d[data-state='fallback'] .sr-cake3d-fallback { display: block; }
+.sr-cake3d-fallback-content { position: absolute; inset: 0; display: grid; place-items: center; }
+.sr-cake3d-loading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--cake3d-muted); font-weight: 650; font-size: .9rem; }
+.sr-cake3d-controls { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px; position: relative; z-index: 2; }
+.sr-cake3d-controls button { display: inline-flex; gap: 7px; align-items: center; justify-content: center; min-height: 42px; border: 0; margin: 0; padding: 0; color: inherit; background: transparent; appearance: none; cursor: pointer; font: inherit; }
+.sr-cake3d-controls button:focus-visible, .sr-cake3d-stage:focus-visible { outline: 2px solid var(--cake3d-accent); outline-offset: 3px; }
+.sr-cake3d-actions button:focus-visible { outline-offset: -3px; }
+.sr-cake3d-controls button.sr-cake3d-layers { padding: 0 15px; border: 1px solid #892f47; border-radius: 999px; background: var(--cake3d-accent); color: #fff5ec; font-size: .85rem; font-weight: 750; white-space: nowrap; }
+.sr-cake3d-controls button.sr-cake3d-layers:hover { background: #76243c; }
+.sr-cake3d-controls button.sr-cake3d-layers[aria-pressed='true'] { background: var(--cake3d-paper); color: var(--cake3d-accent); }
+.sr-cake3d-actions { display: inline-flex; justify-content: center; border: 1px solid var(--cake3d-rule); border-radius: 999px; background: var(--cake3d-paper); }
+.sr-cake3d-actions button { min-width: 42px; border-radius: 999px; }
+.sr-cake3d-actions button:hover:not(:disabled) { background: #f4e3df; }
+.sr-cake3d-actions button:disabled { opacity: .43; cursor: default; }
+.sr-cake3d-hint { margin: 9px auto 0; padding: 0 10px; text-align: center; font-size: .8rem; color: var(--cake3d-muted); line-height: 1.45; }
+.sr-cake3d-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (max-width: 520px) {
+  .sr-cake3d { --cake3d-height: clamp(330px, 98vw, 455px); }
+  .sr-cake3d-actions button { min-width: 37px; }
+  .sr-cake3d-controls button.sr-cake3d-layers { min-width: 0; padding-inline: 9px; font-size: .8rem; }
+  .sr-cake3d-controls { column-gap: 5px; }
+}
