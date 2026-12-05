@@ -25,7 +25,7 @@ export default defineConfig({
       onwarn(warning, report) {
         if (warning.code === 'MODULE_LEVEL_DIRECTIVE' && /use client/.test(warning.message)) return;
         // These feature imports are bundled, so their preload helpers have no module paths to resolve.
-        if (warning.code === 'EMPTY_IMPORT_META' && /motion-async\/loaders\.mjs|vite\/preload-helper\.js|cake3d\/Cake3D\.tsx/.test(warning.id ?? '')) return;
+        if (warning.code === 'EMPTY_IMPORT_META' && /motion-async\/loaders\.mjs|vite\/preload-helper\.js|cake3d\/Cake3D\.tsx|preloader\/startup\.ts/.test(warning.id ?? '')) return;
         report(warning);
       },
     },

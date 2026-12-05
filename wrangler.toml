@@ -1,0 +1,12 @@
+name = "sugar-rose-telegram"
+main = "worker/index.mjs"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[vars]
+SITE_ORIGINS = "null"
+
+[[ratelimits]]
+name = "ORDER_LIMIT"
+namespace_id = "27194"
+simple = { limit = 6, period = 60 }
