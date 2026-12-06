@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <style>html{background-color:var(--paper,#fdf8f3)}html[data-theme=dark]{background-color:var(--paper,#22181b);--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}#startup-loader[hidden]{display:none}.startup-loader{z-index:10000;place-items:center;display:grid;position:fixed;inset:0}.startup-loader__composition{justify-items:center;gap:clamp(.5rem,2.4vh,1.6rem);width:min(100%,76rem);display:grid}.startup-loader__stage{place-items:center;width:100%;height:min(65dvh,40rem);display:grid;position:relative}.startup-loader__caption{width:min(86%,20rem);padding-bottom:env(safe-area-inset-bottom,0px);text-align:center;justify-items:center;gap:.68rem;display:grid}@media (height<=470px){.startup-loader__composition{gap:.4rem}.startup-loader__caption{gap:.42rem}}</style>
+    <style>html{background-color:var(--paper,#fdf8f3)}html[data-theme=dark]{background-color:var(--paper,#22181b);--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}.startup-error{text-align:center;max-width:24rem;margin:20vh auto 0;padding:1rem;font:1rem/1.5 system-ui,sans-serif}.startup-error a{color:inherit;text-decoration:underline}#startup-loader[hidden]{display:none}.startup-loader{z-index:10000;place-items:center;display:grid;position:fixed;inset:0}.startup-loader__composition{justify-items:center;gap:clamp(.5rem,2.4vh,1.6rem);width:min(100%,76rem);display:grid}.startup-loader__stage{place-items:center;width:100%;height:min(65dvh,40rem);display:grid;position:relative}.startup-loader__caption{width:min(86%,20rem);padding-bottom:env(safe-area-inset-bottom,0px);text-align:center;justify-items:center;gap:.68rem;display:grid}@media (height<=470px){.startup-loader__composition{gap:.4rem}.startup-loader__caption{gap:.42rem}}</style>
     <script>
       let savedTheme = 'light';
       try {
@@ -21,10 +21,15 @@
     <link rel="preload" as="image" href="./images/hero.jpg" />
     <link rel="stylesheet" href="./startup.css" />
     <title>Сахар и Роза · Кондитерское ателье</title>
-    <script defer src="./assets/index-Bo6QsUx2.js"></script>
+    <script defer src="./assets/index-q1Fx47yY.js"></script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div id="startup-error" class="startup-error" hidden>
+        <p role="alert">Не удалось загрузить витрину.</p>
+        <a href="./">Попробовать снова</a>
+      </div>
+    </div>
     <div id="startup-loader" class="startup-loader" hidden>
       <div class="startup-loader__composition">
         <div class="startup-loader__stage" aria-hidden="true">
@@ -59,7 +64,9 @@
           delete document.documentElement.dataset.startup;
         };
         const deadline = setTimeout(() => {
-          if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          const error = document.getElementById('startup-error');
+          if (error) error.hidden = false;
+          if (error || matchMedia('(prefers-reduced-motion: reduce)').matches) {
             reveal();
             return;
           }

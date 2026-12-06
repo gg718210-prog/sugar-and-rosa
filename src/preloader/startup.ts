@@ -18,6 +18,7 @@ export function startStartupLoader() {
   let percent = 0;
   let disposed = false;
   let warmup = 0;
+  let animationDeadline = 0;
   let releaseFilm: (() => void) | undefined;
   let progressTween: gsap.core.Tween | undefined;
   let fade: gsap.core.Timeline | undefined;
@@ -86,7 +87,8 @@ export function startStartupLoader() {
   overlay.addEventListener('startup:dispose', () => {
     disposed = true;
     cancelAnimationFrame(warmup);
-    window.removeEventListener('load', documentReady);
+    clearTimeout(animationDeadline);
+    document.removeEventListener('DOMContentLoaded', documentReady);
     reduced.removeEventListener('change', motionChanged);
     progressTween?.kill();
     fade?.kill();
@@ -94,8 +96,8 @@ export function startStartupLoader() {
   }, { once: true });
 
   complete('modules');
-  if (document.readyState === 'complete') documentReady();
-  else window.addEventListener('load', documentReady, { once: true });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', documentReady, { once: true });
+  else documentReady();
   reduced.addEventListener('change', motionChanged);
 
   const sceneModule = reduced.matches ? null : import('./cakeFilm').catch(() => null);
@@ -104,6 +106,8 @@ export function startStartupLoader() {
   return () => {
     if (disposed || loaded.has('interface')) return;
     complete('interface');
+    // The storefront is mounted. Slow images, fonts or WebGL cannot hold it behind the overlay.
+    animationDeadline = window.setTimeout(finish, 4000);
     const hero = document.querySelector<HTMLImageElement>('.hero-image');
     if (hero) void hero.decode().then(() => complete('hero'), () => complete('hero'));
     else complete('hero');
