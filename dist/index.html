@@ -3,16 +3,79 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>html{background-color:var(--paper,#fdf8f3)}html[data-theme=dark]{background-color:var(--paper,#22181b);--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}.startup-error{text-align:center;max-width:24rem;margin:20vh auto 0;padding:1rem;font:1rem/1.5 system-ui,sans-serif}.startup-error a{color:inherit;text-decoration:underline}#startup-loader[hidden]{display:none}.startup-loader{z-index:10000;place-items:center;display:grid;position:fixed;inset:0}.startup-loader__composition{justify-items:center;gap:clamp(.5rem,2.4vh,1.6rem);width:min(100%,76rem);display:grid}.startup-loader__stage{place-items:center;width:100%;height:min(65dvh,40rem);display:grid;position:relative}.startup-loader__caption{width:min(86%,20rem);padding-bottom:env(safe-area-inset-bottom,0px);text-align:center;justify-items:center;gap:.68rem;display:grid}@media (height<=470px){.startup-loader__composition{gap:.4rem}.startup-loader__caption{gap:.42rem}}</style>
+    <script>
+      let savedTheme = 'light';
+      try {
+        if (JSON.parse(localStorage.getItem('sugar-rose.dark.v1')) === true) savedTheme = 'dark';
+      } catch {
+        // Use the default theme when storage is unavailable or invalid.
+      }
+      document.documentElement.dataset.theme = savedTheme;
+    </script>
     <meta name="theme-color" content="#a85568" />
     <meta name="description" content="Сахар и Роза — кондитерское ателье. Авторские торты, французские десерты и оформление торта по вашим пожеланиям." />
     <meta property="og:title" content="Сахар и Роза · Кондитерское ателье" />
     <meta property="og:description" content="Авторские торты и французские десерты для красивых поводов." />
     <link rel="icon" href="./rose.svg" type="image/svg+xml" />
     <link rel="preload" as="image" href="./images/hero.jpg" />
+    <link rel="stylesheet" href="./startup.css" />
     <title>Сахар и Роза · Кондитерское ателье</title>
-    <script defer src="./assets/index-9A8xwrlv.js"></script>
+    <script defer src="./assets/index-q1Fx47yY.js"></script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div id="startup-error" class="startup-error" hidden>
+        <p role="alert">Не удалось загрузить витрину.</p>
+        <a href="./">Попробовать снова</a>
+      </div>
+    </div>
+    <div id="startup-loader" class="startup-loader" hidden>
+      <div class="startup-loader__composition">
+        <div class="startup-loader__stage" aria-hidden="true">
+          <img class="startup-loader__seal" src="./rose.svg" alt="" width="62" height="62" />
+        </div>
+        <div class="startup-loader__caption">
+          <p id="startup-loader-label">Создаём сладкое совершенство…</p>
+          <div class="startup-loader__track" role="progressbar" aria-labelledby="startup-loader-label" aria-valuenow="0">
+            <span class="startup-loader__fill"></span>
+          </div>
+          <span class="startup-loader__number" aria-hidden="true">0%</span>
+        </div>
+      </div>
+    </div>
+    <script>
+      (() => {
+        if (location.protocol !== 'file:' && !['/', '/index.html'].includes(location.pathname)) return;
+        const loader = document.getElementById('startup-loader');
+        const root = document.getElementById('root');
+        loader.hidden = false;
+        root.inert = true;
+        document.documentElement.dataset.startup = '';
+
+        let dismissal = 0;
+        const reveal = () => {
+          clearTimeout(deadline);
+          clearTimeout(dismissal);
+          removeEventListener('pagehide', reveal);
+          loader.dispatchEvent(new Event('startup:dispose'));
+          loader.remove();
+          root.inert = false;
+          delete document.documentElement.dataset.startup;
+        };
+        const deadline = setTimeout(() => {
+          const error = document.getElementById('startup-error');
+          if (error) error.hidden = false;
+          if (error || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            reveal();
+            return;
+          }
+          loader.dataset.expired = '';
+          dismissal = setTimeout(reveal, 240);
+        }, 11000);
+        loader.addEventListener('startup:finish', reveal, { once: true });
+        addEventListener('pagehide', reveal, { once: true });
+      })();
+    </script>
   </body>
 </html>

@@ -1,0 +1,94 @@
+html[data-startup] {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.startup-loader {
+  --startup-paper: #fdf8f3;
+  --startup-studio: #f2dce0;
+  --startup-text: #51343d;
+  --startup-accent: #883b51;
+  --startup-rail: #b26b7e26;
+  --startup-edge: #fffaf4e0;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: none;
+  background: radial-gradient(ellipse at 50% 44%, var(--startup-studio), transparent 68%), var(--startup-paper);
+  color: var(--startup-text);
+}
+
+:root[data-theme='dark'] .startup-loader {
+  --startup-paper: #22181b;
+  --startup-studio: #422f35;
+  --startup-text: #f2dedc;
+  --startup-accent: #edacbd;
+  --startup-rail: #cb8c9d28;
+  --startup-edge: #ffe0e32e;
+}
+
+.startup-loader__stage canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity .24s ease-out;
+}
+
+.startup-loader__seal {
+  width: 62px;
+  height: 62px;
+  border-radius: 15px;
+  box-shadow: 0 11px 26px #33151d26;
+  transition: opacity .2s ease-out;
+  animation: startup-breathe 2.1s ease-in-out infinite alternate;
+}
+
+.startup-loader[data-renderer='webgl'] canvas { opacity: 1; }
+.startup-loader[data-renderer='webgl'] .startup-loader__seal { opacity: 0; animation: none; }
+.startup-loader[data-expired] { opacity: 0 !important; transition: opacity .24s ease; }
+
+.startup-loader__caption p {
+  margin: 0;
+  font: 600 clamp(1.05rem, 4vw, 1.36rem)/1.2 var(--display, Georgia, serif);
+  text-wrap: balance;
+}
+
+.startup-loader__track {
+  width: min(100%, 15.75rem);
+  height: 5px;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid var(--startup-edge);
+  border-radius: 999px;
+  background: var(--startup-rail);
+  box-shadow: 0 2px 6px #33151d20, inset 0 1px 2px #fff3ef60;
+  backdrop-filter: blur(7px);
+}
+
+.startup-loader__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #f8ccce, var(--startup-accent) 72%);
+  transform: scaleX(var(--startup-progress, 0));
+  transform-origin: left center;
+}
+
+.startup-loader__number {
+  color: var(--startup-accent);
+  font-size: .73rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes startup-breathe {
+  from { transform: translateY(3px); }
+  to { transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .startup-loader__seal { animation: none; }
+  .startup-loader__stage canvas { transition: none; }
+}
