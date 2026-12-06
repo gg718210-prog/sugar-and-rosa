@@ -1,7 +1,9 @@
 import tailwind from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 
-export default defineConfig({
+export default defineConfig(({ mode }) => mode === 'vercel' ? {
+  plugins: [tailwind()],
+} : {
   base: './',
   plugins: [tailwind(), {
     name: 'file-compatible-storefront',
