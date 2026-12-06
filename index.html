@@ -6,6 +6,40 @@
     <style>
       html { background-color: var(--paper, #fdf8f3); }
       html[data-theme="dark"] { background-color: var(--paper, #22181b); color-scheme: dark; }
+      #startup-loader[hidden] { display: none; }
+      .startup-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        display: grid;
+        place-items: center;
+      }
+      .startup-loader__composition {
+        width: min(100%, 76rem);
+        display: grid;
+        justify-items: center;
+        gap: clamp(.5rem, 2.4vh, 1.6rem);
+      }
+      .startup-loader__stage {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 100%;
+        height: min(65vh, 40rem);
+        height: min(65dvh, 40rem);
+      }
+      .startup-loader__caption {
+        width: min(86%, 20rem);
+        display: grid;
+        justify-items: center;
+        gap: .68rem;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        text-align: center;
+      }
+      @media (max-height: 470px) {
+        .startup-loader__composition { gap: .4rem; }
+        .startup-loader__caption { gap: .42rem; }
+      }
     </style>
     <script>
       let savedTheme = 'light';
