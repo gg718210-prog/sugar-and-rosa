@@ -74,7 +74,6 @@ html[data-startup] {
   background: linear-gradient(180deg, #f8ccce, var(--startup-accent) 72%);
   transform: scaleX(var(--startup-progress, 0));
   transform-origin: left center;
-  transition: transform .36s cubic-bezier(.22,.7,.25,1);
 }
 
 .startup-loader__number {
@@ -91,5 +90,5 @@ html[data-startup] {
 
 @media (prefers-reduced-motion: reduce) {
   .startup-loader__seal { animation: none; }
-  .startup-loader__fill, .startup-loader__stage canvas { transition: none; }
+  .startup-loader__stage canvas { transition: none; }
 }

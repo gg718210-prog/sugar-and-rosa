@@ -14,10 +14,12 @@ export function startStartupLoader() {
   const number = overlay.querySelector<HTMLElement>('.startup-loader__number')!;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const loaded = new Set<Milestone>();
+  const displayed = { percent: 0 };
   let percent = 0;
   let disposed = false;
   let warmup = 0;
   let releaseFilm: (() => void) | undefined;
+  let progressTween: gsap.core.Tween | undefined;
   let fade: gsap.core.Timeline | undefined;
 
   const finish = () => overlay.dispatchEvent(new Event('startup:finish'));
@@ -29,14 +31,34 @@ export function startStartupLoader() {
       .to(overlay, { opacity: 0, duration: .36, ease: 'sine.inOut' });
   }
 
+  function showProgress() {
+    const wholePercent = Math.floor(displayed.percent);
+    overlay.style.setProperty('--startup-progress', String(displayed.percent / 100));
+    meter.setAttribute('aria-valuenow', String(wholePercent));
+    number.textContent = `${wholePercent}%`;
+    if (wholePercent === 100 && overlay.dataset.renderer === 'fallback') fadeFallback();
+  }
+
+  function animateProgress() {
+    progressTween?.kill();
+    if (reduced.matches || document.hidden) {
+      displayed.percent = percent;
+      showProgress();
+      return;
+    }
+    progressTween = gsap.to(displayed, {
+      percent,
+      duration: Math.max(.22, (percent - displayed.percent) / 70),
+      ease: 'none',
+      onUpdate: showProgress,
+    });
+  }
+
   function complete(step: Milestone) {
     if (disposed || loaded.has(step)) return;
     loaded.add(step);
     percent += weight[step];
-    overlay.style.setProperty('--startup-progress', String(percent / 100));
-    meter.setAttribute('aria-valuenow', String(percent));
-    number.textContent = `${percent}%`;
-    if (percent === 100 && overlay.dataset.renderer === 'fallback') fadeFallback();
+    animateProgress();
   }
 
   function stopFilm() {
@@ -50,11 +72,13 @@ export function startStartupLoader() {
     gsap.set([overlay, caption], { clearProps: 'opacity,transform' });
     overlay.dataset.renderer = 'fallback';
     complete('scene');
-    if (percent === 100) fadeFallback();
+    if (displayed.percent === 100) fadeFallback();
   }
 
   function motionChanged() {
-    if (reduced.matches) fallback();
+    if (!reduced.matches) return;
+    fallback();
+    if (!disposed) animateProgress();
   }
 
   const documentReady = () => complete('document');
@@ -64,6 +88,7 @@ export function startStartupLoader() {
     cancelAnimationFrame(warmup);
     window.removeEventListener('load', documentReady);
     reduced.removeEventListener('change', motionChanged);
+    progressTween?.kill();
     fade?.kill();
     stopFilm();
   }, { once: true });
@@ -92,7 +117,7 @@ export function startStartupLoader() {
         if (disposed || overlay.dataset.renderer === 'fallback') return;
         if (!module) { fallback(); return; }
         releaseFilm = module.mountCakeFilm(stage, overlay, caption, {
-          progress: () => percent / 100,
+          progress: () => displayed.percent / 100,
           ready: () => { overlay.dataset.renderer = 'webgl'; complete('scene'); },
           failed: fallback,
           finished: finish,
